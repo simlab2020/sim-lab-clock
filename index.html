@@ -130,7 +130,73 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
 .d-steth{position:absolute;top:max(10px,env(safe-area-inset-top,0px));right:1.2vw;z-index:6;width:44px;height:44px;border-radius:50%;color:var(--dmuted);opacity:.28;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .d-steth svg{width:24px;height:24px}
 .d-steth.on{opacity:1;color:#FF8200}
+.d-calls{position:absolute;left:16vw;right:16vw;top:max(12px,env(safe-area-inset-top,0px));z-index:6;display:flex;flex-wrap:wrap;justify-content:center;gap:.5em;pointer-events:none}
+#v-display.has-ticker .d-calls{top:calc(clamp(20px,3.2vw,52px)*1.7 + 14px + env(safe-area-inset-top,0px))}
+.cl{display:flex;align-items:center;gap:.5em;background:#B3261E;color:#FFFFFF;font:700 clamp(17px,2vw,34px)/1.2 var(--ui);padding:.3em .85em;border-radius:999px;box-shadow:0 0 0 0 rgba(255,80,60,.7);animation:clglow 4s ease-in-out infinite}
+.cl i{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums;opacity:.9}
+.d-calls.many{gap:.35em}
+.d-calls.many .cl{font-size:clamp(13px,1.35vw,24px);padding:.25em .7em}
+.cl.more{background:#7A1A14;animation:none}
+@keyframes clglow{0%,100%{box-shadow:0 0 0 0 rgba(255,80,60,.0)}50%{box-shadow:0 0 0 .45em rgba(255,80,60,.55)}}
+@media (prefers-reduced-motion: reduce){.cl{animation:none;box-shadow:0 0 0 .3em rgba(255,80,60,.55)}}
+#v-call{min-height:100vh;background:#F4F6F9;color:#15303A;color-scheme:light;font-family:var(--ui)}
+.cp{max-width:480px;margin:0 auto;padding:28px 18px 40px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.cp .where{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#58717B;font-weight:700}
+.cp .bed{font-size:30px;font-weight:700;color:#041E42;margin-top:-6px;padding:.25em .8em;border-radius:999px}
+.cp .big{width:min(78vw,300px);aspect-ratio:1;border-radius:50%;border:0;font:700 34px/1.1 var(--ui);color:#fff;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.cp .big small{font-size:16px;font-weight:600;opacity:.95}
+.cp .red{background:#C62828}.cp .green{background:#1E7B34}
+.cp .big:disabled{opacity:.6;cursor:wait}
+.cp .msg{font-size:22px;font-weight:700}
+.cp .sub{font-size:16px;color:#4A5565;max-width:34ch}
+.cp .wait{font:700 40px/1 var(--mono);color:#C62828;font-variant-numeric:tabular-nums}
+.cp .off{background:#fff;border-radius:14px;padding:22px;font-size:18px;color:#4A5565;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+#v-qr{background:#fff;color:#000;min-height:100vh;color-scheme:light}
+.qr-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid #ddd;font-family:var(--ui)}
+.qr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;padding:16px}
+.qr-lbl{border:5px solid #888;border-radius:12px;padding:14px;text-align:center;font-family:var(--ui);break-inside:avoid;page-break-inside:avoid;display:flex;flex-direction:column;align-items:center;gap:6px}
+.qr-lbl .r{font-size:18px;font-weight:700;color:#041E42;padding:.2em .8em;border-radius:999px;white-space:nowrap}
+.qr-lbl svg{width:160px;height:160px}
+.qr-lbl .s{font-size:15px;font-weight:700}
+.qr-lbl .t{font-size:12px;color:#444}
+@media print{.qr-bar{display:none}.qr-grid{grid-template-columns:repeat(3,1fr);gap:10px;padding:0}.qr-lbl svg{width:1.7in;height:1.7in}}
+.hd-sw{display:flex;align-items:center;gap:10px;font-weight:700}
+.hd-sw input{width:22px;height:22px}
+.hd-beds{display:flex;flex-direction:column;gap:6px;max-height:230px;overflow:auto}
+.hd-room{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.hd-room b{min-width:5.5em}
+.hd-bed{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 4px 3px 10px;background:var(--bg);font-size:.9rem}
+.hd-bed.calling{border-color:#C62828;background:#FBE4E2;color:#7A1A14;font-weight:700}
+.hd-bed button{border:0;background:transparent;color:var(--muted);cursor:pointer;min-width:28px;min-height:28px;border-radius:50%}
+.hd-log{width:100%;border-collapse:collapse;font-size:.9rem}
+.hd-log th,.hd-log td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}
+.hd-banner{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FBE4E2;color:#7A1A14;border:1px solid #C62828;border-radius:10px;padding:8px 12px;margin-bottom:14px;font-weight:700}
 #v-display.has-call .d-msg{right:calc(2vw + clamp(150px,15vw,260px))}
+.d-cp{position:absolute;top:0;right:0;bottom:0;width:30vw;z-index:5;background:var(--dtk,#0C2A2F);border-left:3px solid var(--dline);display:flex;flex-direction:column;gap:1.4vh;padding:2.4vh 1.4vw;transform:translateX(102%);transition:transform .45s ease;overflow:hidden}
+#v-display.has-ticker .d-cp{top:calc(clamp(20px,3.2vw,52px)*1.7 + env(safe-area-inset-top,0px))}
+#v-display.has-cp .d-cp{transform:none}
+#v-display.has-cp{padding-right:calc(30vw + 3vw)}
+#v-display.has-cp .d-time{font-size:min(12.5vw,40vh)}
+#v-display.has-cp .d-time.long{font-size:min(9.6vw,36vh)}
+#v-display.has-cp.split .d-time{font-size:min(6.4vw,22vh)}
+#v-display.has-cp.split .d-time.long{font-size:min(5vw,20vh)}
+#v-display.has-cp .d-tools{right:calc(30vw + 1.2vw + 56px)}
+#v-display.has-cp .d-steth{right:calc(30vw + 1.2vw)}
+#v-display.has-cp .d-call{right:calc(30vw + 2vw)}
+#v-display.has-cp .d-msg{right:calc(30vw + 2vw)}
+#v-display.has-cp.has-call .d-msg{right:calc(30vw + 2vw + clamp(150px,15vw,260px))}
+.cp-h{display:flex;justify-content:space-between;align-items:baseline;gap:1em;font:700 clamp(16px,1.6vw,30px)/1.1 var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--dtext,var(--dink))}
+.cp-h span{font-size:.8em;opacity:.8;letter-spacing:0;text-transform:none}
+.cp-list{display:flex;flex-direction:column;gap:1.1vh;min-height:0}
+.cp-card{display:flex;align-items:center;justify-content:space-between;gap:.8em;border-radius:14px;padding:1.5vh 1.1vw;font:700 clamp(17px,1.9vw,36px)/1.15 var(--ui);box-shadow:0 0 0 0 rgba(255,255,255,0);animation:cpglow 4s ease-in-out infinite}
+.cp-card i{font-style:normal;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:.9em;white-space:nowrap}
+.cp-list.many .cp-card{font-size:clamp(14px,1.45vw,26px);padding:1vh 1vw}
+.cp-more{font:700 clamp(14px,1.3vw,24px) var(--ui);color:var(--dtext,var(--dink));opacity:.85;text-align:center}
+@keyframes cpglow{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}50%{box-shadow:0 0 0 .3em rgba(255,255,255,.35)}}
+@media (prefers-reduced-motion: reduce){.d-cp{transition:none}.cp-card{animation:none}}
+.hd-sw-c{position:relative;width:20px;height:20px;border-radius:50%;border:2px solid rgba(0,0,0,.25);cursor:pointer;flex-shrink:0;display:inline-block}
+.hd-sw-c input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;border:0;padding:0}
+.hd-dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:.3em;vertical-align:-.05em;border:1px solid rgba(0,0,0,.25)}
 #v-display.has-info .d-msg{left:calc(2vw + clamp(240px,22vw,400px))}
 .d-info{position:absolute;left:2vw;bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:5;width:clamp(240px,22vw,400px);background:var(--dtk,rgba(255,255,255,.06));border:2px solid var(--dline);border-radius:14px;padding:clamp(10px,1vw,16px);color:var(--dtext,var(--dink));font-size:clamp(13px,1.15vw,20px);line-height:1.3;display:flex;flex-direction:column;gap:.35em}
 .inf-here{font-weight:700}
@@ -325,9 +391,11 @@ dialog h2{margin:0;font-size:1.25rem}
       <span class="spacer"></span>
       <a class="btn" href="#screens" id="to-screens">Show a screen here</a>
       <button class="btn" id="btn-out">Sign out</button>
+      <button class="btn" id="btn-hd">Hospital day</button>
       <button class="btn" id="btn-msg-all">Message all screens</button>
       <button class="btn primary" id="btn-add">Add screens</button>
     </div>
+    <div class="hd-banner" id="hd-banner" hidden></div>
     <section class="inbox" id="pages" hidden>
       <div class="inbox-head"><h2>Pages from rooms</h2><span class="count" id="pg-count"></span></div>
       <div id="pg-list"></div>
@@ -372,6 +440,21 @@ dialog h2{margin:0;font-size:1.25rem}
   </div>
 </section>
 
+<!-- PATIENT CALL PAGE -->
+<section id="v-call" hidden>
+  <div class="cp">
+    <div class="where">UTEP Simulation · Call light</div>
+    <div class="bed" id="cp-bed"></div>
+    <div id="cp-body"></div>
+  </div>
+</section>
+
+<!-- PRINTABLE QR LABELS -->
+<section id="v-qr" hidden>
+  <div class="qr-bar"><b>Call light QR labels</b><span style="color:#555">Print with Ctrl+P. Tape one at each patient bed.</span><span style="flex:1"></span><a class="btn" href="#control">Back</a><button class="btn primary" type="button" id="qr-print">Print</button></div>
+  <div class="qr-grid" id="qr-grid"></div>
+</section>
+
 <!-- PICKER -->
 <section id="v-picker" hidden>
   <div class="wrap">
@@ -389,6 +472,7 @@ dialog h2{margin:0;font-size:1.25rem}
 <section id="v-display" hidden>
   <div class="d-ticker" id="d-ticker" hidden><div class="tk-track" id="tk-track"></div></div>
   <div class="d-frame" aria-hidden="true"></div>
+  <aside class="d-cp" id="d-cp" aria-live="polite" aria-hidden="true"><div class="cp-h">Call lights <span id="cp-count"></span></div><div class="cp-list" id="cp-list"></div></aside>
   <div class="d-name" id="d-name"></div>
   <div class="d-tools">
     <button id="d-fs">Full screen</button>
@@ -455,6 +539,34 @@ dialog h2{margin:0;font-size:1.25rem}
     <div class="dlg-acts">
       <button class="btn" value="cancel" formnovalidate>Cancel</button>
       <button class="btn primary" id="add-go" value="ok">Add screens</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- HOSPITAL DAY -->
+<dialog id="dlg-hd">
+  <form method="dialog" id="f-hd">
+    <h2>Hospital day call lights</h2>
+    <label class="hd-sw"><input type="checkbox" id="hd-on"> Call lights on</label>
+    <p class="hint" style="margin:-6px 0 0;color:var(--muted)">Patients can only call while this is on. Turning it off clears any active calls. Calls show on every clock screen as Room · Bed.</p>
+    <div class="field"><span>Beds</span>
+      <div class="hd-beds" id="hd-beds"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input type="text" id="hd-add" placeholder="e.g. 101-107 A-E, 108 A-J, 120-127" style="border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 10px;min-height:42px" aria-label="Beds to add" style="flex:1 1 200px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 10px;min-height:42px">
+        <button class="btn" type="button" id="hd-add-go">Add beds</button>
+      </div>
+      <span class="hint">Rooms, then bed letters, e.g. 103 A-E, or 103 F to add one bed. A range like 101-107 A-E adds beds A to E in each room; a room with no letters (120) is one bed. Each bed gets a color by its letter; click a bed’s dot to change it.</span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn" href="#qr" id="hd-print">Print QR labels</a>
+      <button class="btn danger" type="button" id="hd-clear">Clear all calls</button>
+    </div>
+    <div class="field"><span>Response times</span>
+      <div id="hd-logwrap"></div>
+    </div>
+    <div class="dlg-acts">
+      <button class="btn left danger" type="button" id="hd-logclear">Clear log</button>
+      <button class="btn primary" value="cancel" formnovalidate>Done</button>
     </div>
   </form>
 </dialog>
@@ -737,7 +849,7 @@ dialog h2{margin:0;font-size:1.25rem}
 const FIREBASE_CONFIG = window.FIREBASE_CONFIG || {};
 
 const DEMO = !FIREBASE_CONFIG.apiKey || FIREBASE_CONFIG.apiKey.indexOf("PASTE")===0;
-const RESERVED = ["control","screens","login"];
+const RESERVED = ["control","screens","login","call","qr"];
 const DAY = 86400000;
 const S = { inbox:{}, seenQ:null, seenR:null, clocks:new Map(), user:null, authReady:false, status:"wait", selected:new Set(), view:"", displayId:"", editIds:[] };
 const chains = {};
@@ -934,23 +1046,27 @@ function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 function route(){
   const h=decodeURIComponent(location.hash.replace(/^#/,""));
   if(h==="screens") S.view="picker";
+  else if(h.indexOf("call/")===0){ S.view="call"; S.callCode=h.slice(5); }
+  else if(h==="qr") S.view="qr";
   else if(h && h!=="control" && h!=="login") { S.view="display"; S.displayId=h; }
   else S.view = !S.authReady ? "wait" : (S.user ? "control" : "login");
   $("v-control").hidden=S.view!=="control"; $("v-picker").hidden=S.view!=="picker";
   $("v-display").hidden=S.view!=="display"; $("v-login").hidden=S.view!=="login"&&S.view!=="wait";
+  $("v-call").hidden=S.view!=="call"; $("v-qr").hidden=S.view!=="qr";
   $("f-login").hidden = S.view==="wait";
   if(S.view==="display") wake(); else unwake();
   renderAll(); tick();
 }
 
 /* ---------- render ---------- */
-function renderAll(){ renderMsgList(); renderSync(); if(S.view==="control") renderControl(); else if(S.view==="picker") renderPicker(); else if(S.view==="display") renderDisplay(); }
+function renderAll(){ renderMsgList(); renderSync(); if(S.view==="control") renderControl(); else if(S.view==="picker") renderPicker(); else if(S.view==="display") renderDisplay(); else if(S.view==="call") renderCallPage(); else if(S.view==="qr") renderQr(); }
 function renderSync(){
   const el=$("sync"); el.dataset.s=S.status;
   el.lastElementChild.textContent = DEMO ? "Demo mode (this computer only)" : ({wait:"Connecting…",live:"Live",error:"Reconnecting…",none:"Not connected"})[S.status];
   $("btn-out").hidden = DEMO;
 }
 function renderControl(){
+  renderHdBanner(); renderHd();
   renderPages();
   renderInbox();
   const list=$("list"), items=sorted();
@@ -997,7 +1113,7 @@ function renderDisplay(){
   const c=S.clocks.get(S.displayId), off=$("d-off"), d=$("v-display");
   ["d-mode","d-time"].forEach(x=>$(x).hidden=!c);
   if(!c){
-    $("d-status").hidden=true; $("d-msg").hidden=true; renderTicker(null); applyLook(d, null); d.classList.remove("ended","split"); $("d-side").hidden=true; $("d-call").hidden=true; $("d-chat").hidden=true; $("d-info").hidden=true; $("d-infox").hidden=true; d.classList.remove("has-info"); $("d-steth").hidden=true; $("d-cues").innerHTML=""; $("d-cues")._sig=""; $("d-ask").hidden=true; $("d-answered").hidden=true; $("d-name").textContent=""; d.dataset.dtheme="monitor"; off.hidden=false;
+    $("d-status").hidden=true; $("d-msg").hidden=true; renderTicker(null); applyLook(d, null); d.classList.remove("ended","split","has-cp"); $("d-side").hidden=true; $("d-call").hidden=true; $("d-chat").hidden=true; $("d-info").hidden=true; $("d-infox").hidden=true; d.classList.remove("has-info"); $("d-steth").hidden=true; $("d-cues").innerHTML=""; $("d-cues")._sig=""; $("d-ask").hidden=true; $("d-answered").hidden=true; $("d-name").textContent=""; d.dataset.dtheme="monitor"; off.hidden=false;
     off.textContent = S.status==="wait" ? "Connecting…" : S.status==="none" ? "Can’t reach the clock. Check the network connection." : "This screen isn’t set up. Choose another with “Change screen”.";
     return;
   }
@@ -1030,6 +1146,9 @@ function renderTicker(c){
 }
 function tick(){
   const now=B.now();
+  if(S.view==="display") renderCallStrip(now);
+  if(S.view==="call") tickCallPage(now);
+  if(S.view==="control") renderHdBanner();
   if(S.view==="control"){
     document.querySelectorAll("[data-time-for]").forEach(el=>{
       const c=S.clocks.get(el.dataset.timeFor); if(!c) return;
@@ -1538,6 +1657,155 @@ $("pg-list").addEventListener("click", e=>{
 });
 $("pg-list").addEventListener("keydown", e=>{ const i=e.target.closest("input[data-pr]"); if(i&&e.key==="Enter"){ e.preventDefault(); const v=i.value; i.value=""; staffReply(i.dataset.pr,v); } });
 
+/* ---------- hospital day call lights ---------- */
+S.beds={}; S.calls={}; S.hosp={};
+function hdOn(){ return !!(S.hosp&&S.hosp.on); }
+const BED_COLORS=["#1E5AA8","#1E7B34","#6A3FA0","#E07B00","#C2185B","#00838F","#6D4C41","#F2C200","#546E7A","#8BC34A","#9E9D24","#D84315"];
+function bedColor(b){ if(b&&/^#[0-9a-fA-F]{6}$/.test(b.color||"")) return b.color; const i=b&&b.bed?b.bed.toUpperCase().charCodeAt(0)-65:0; return BED_COLORS[((i%12)+12)%12]; }
+function inkOn(hex){ const n=parseInt(hex.slice(1),16), l=lum(hex); return l>0.36?"#0B1B26":"#FFFFFF"; }
+function bedName(b){ return b ? "Room "+b.room+(b.bed?" · Bed "+b.bed:"") : ""; }
+function bedLabel(code){ return bedName(S.beds[code]); }
+function shortBed(code){ const b=S.beds[code]; return b ? "Rm "+b.room+(b.bed?" "+b.bed:"") : ""; }
+function activeCalls(){
+  return Object.keys(S.calls||{}).filter(k=>S.calls[k]&&S.calls[k].on&&S.beds[k]).map(k=>({code:k,at:S.calls[k].at||0})).sort((a,b)=>a.at-b.at);
+}
+function newCode(){ const a="abcdefghjkmnpqrstuvwxyz23456789", r=new Uint8Array(10); (window.crypto||{}).getRandomValues ? crypto.getRandomValues(r) : r.forEach((_,i)=>r[i]=Math.random()*256); return Array.from(r,x=>a[x%a.length]).join(""); }
+function callUrl(code){ return (location.origin==="null"?"":location.origin)+location.pathname+"#call/"+code; }
+/* room screens */
+let clChimeT=null;
+function onCalls(){
+  const act=activeCalls().map(x=>x.code+"@"+x.at), prev=S.prevCalls;
+  S.prevCalls=new Set(act);
+  if(S.view==="display" && prev && hdOn()){ if(act.some(k=>!prev.has(k))) playSound("chime",1); }
+  clearInterval(clChimeT);
+  if(S.view==="display" && act.length && hdOn()) clChimeT=setInterval(()=>{ if(activeCalls().length && hdOn()) playSound("chime",1); }, 30000);
+}
+function renderCallStrip(now){
+  const d=$("v-display"), list=hdOn()?activeCalls():[], open=list.length>0;
+  d.classList.toggle("has-cp",open); $("d-cp").setAttribute("aria-hidden",open?"false":"true");
+  if(!open) return;
+  const max=10, shown=list.slice(0,max), more=list.length-shown.length;
+  $("cp-list").classList.toggle("many", list.length>5);
+  $("cp-count").textContent = list.length===1 ? "1 waiting" : list.length+" waiting";
+  const html=shown.map(x=>{ const b=S.beds[x.code], c=bedColor(b);
+    return '<div class="cp-card" style="background:'+c+';color:'+inkOn(c)+'"><span>'+esc(bedLabel(x.code))+'</span><i>'+fmtDur(Math.max(0,now-x.at))+'</i></div>'; }).join("")+(more>0?'<div class="cp-more">+'+more+' more waiting</div>':'');
+  if($("cp-list")._h!==html){ $("cp-list").innerHTML=html; $("cp-list")._h=html; }
+}
+/* patient page */
+function renderCallPage(){
+  const code=S.callCode, b=S.beds[code], c=(S.calls||{})[code]||{};
+  $("cp-bed").textContent = bedName(b);
+  if(b){ const c=bedColor(b); $("cp-bed").style.background=c; $("cp-bed").style.color=inkOn(c); }
+  const body=$("cp-body");
+  let state = (S.status==="wait"||!S.bedsLoaded) ? "load" : !b ? "bad" : !hdOn() ? "off" : c.on ? "calling" : "idle";
+  if(body._state===state) return; body._state=state;
+  if(state==="load") body.innerHTML='<div class="sub">Connecting…</div>';
+  else if(state==="bad") body.innerHTML='<div class="off">This call button isn’t set up. Please tell your instructor.</div>';
+  else if(state==="off") body.innerHTML='<div class="off">Call lights are off right now.</div>';
+  else if(state==="idle") body.innerHTML='<button type="button" class="big red" id="cp-call">Call nurse<small>Tap once</small></button><div class="sub">Your nurse’s clock screens will light up with your room and bed.</div>';
+  else body.innerHTML='<div class="msg">Your nurse has been called</div><div class="wait" id="cp-wait">0:00</div><button type="button" class="big green" id="cp-cancel">Cancel call<small>Nurse is here</small></button><div class="sub">Keep this page open. Press green when your nurse arrives.</div>';
+}
+function tickCallPage(now){ const w=$("cp-wait"), c=(S.calls||{})[S.callCode]; if(w&&c&&c.on){ const t=fmtDur(Math.max(0,now-(c.at||now))); if(w.textContent!==t) w.textContent=t; } }
+function setCall(on){
+  const code=S.callCode, cur=(S.calls||{})[code]||{}, now=B.now();
+  const btn=$("cp-call")||$("cp-cancel"); if(btn) btn.disabled=true;
+  const val = on ? {on:true, at:now} : {on:false, at:cur.at||now, end:now};
+  S.calls=Object.assign({},S.calls,{[code]:val}); $("cp-body")._state=""; renderCallPage();
+  B.setPath("calls/"+code, val).then(()=>{
+    if(!on && cur.on && cur.at) return B.setPath("callLog/"+code+"/"+now.toString(36)+Math.random().toString(36).slice(2,5), {start:cur.at, end:now});
+  }).catch(()=>{ $("cp-body")._state=""; renderCallPage(); const s=document.createElement("div"); s.className="off"; s.textContent="Couldn’t send. Check your phone’s internet and try again."; $("cp-body").appendChild(s); });
+}
+$("cp-body").addEventListener("click", e=>{ if(e.target.closest("#cp-call")) setCall(true); else if(e.target.closest("#cp-cancel")) setCall(false); });
+/* printable labels */
+function bedsSorted(){ return Object.keys(S.beds||{}).filter(k=>S.beds[k]&&S.beds[k].room).sort((a,b)=>{ const x=S.beds[a], y=S.beds[b]; return String(x.room).localeCompare(String(y.room),undefined,{numeric:true})||String(x.bed).localeCompare(String(y.bed)); }); }
+function renderQr(){
+  const ks=bedsSorted(), sig=JSON.stringify(ks.map(k=>[k,S.beds[k]]))+!!window.qrcode, g=$("qr-grid");
+  document.body.style.printColorAdjust="exact"; document.body.style.webkitPrintColorAdjust="exact";
+  if(g._sig===sig) return; g._sig=sig;
+  g.innerHTML = ks.length ? ks.map(k=>{ const b=S.beds[k], svg=qrSvg(callUrl(k));
+    const col=bedColor(b);
+    return '<div class="qr-lbl" style="border-color:'+col+'"><div class="r" style="background:'+col+';color:'+inkOn(col)+'">'+esc(bedName(b))+'</div>'+(svg||'<div class="t">'+esc(callUrl(k))+'</div>')+'<div class="s">Scan to call your nurse</div><div class="t">Red = call · Green = cancel when your nurse arrives</div></div>'; }).join("")
+    : '<p style="padding:16px">No beds yet. Add them in Hospital day on the control panel.</p>';
+}
+$("qr-print").addEventListener("click", ()=>window.print());
+/* control panel */
+function renderHdBanner(){
+  const el=$("hd-banner"); if(!el) return; const list=hdOn()?activeCalls():[], now=B.now();
+  el.hidden=!list.length; if(!list.length) return;
+  const html='Call lights: '+list.map(x=>'<span class="hd-dot" style="background:'+bedColor(S.beds[x.code])+'"></span>'+esc(bedLabel(x.code))+' ('+fmtDur(now-x.at)+')').join(' · ');
+  if(el._h!==html){ el.innerHTML=html; el._h=html; }
+}
+function renderHd(){
+  if(!$("dlg-hd").open) return;
+  $("hd-on").checked=hdOn();
+  const ks=bedsSorted(), rooms={};
+  ks.forEach(k=>{ const r=S.beds[k].room; (rooms[r]=rooms[r]||[]).push(k); });
+  const sig=JSON.stringify([ks.map(k=>[k,S.beds[k]]),activeCalls()]); 
+  if($("hd-beds")._sig!==sig){ $("hd-beds")._sig=sig;
+    $("hd-beds").innerHTML = ks.length ? Object.keys(rooms).map(r=>'<div class="hd-room"><b>Room '+esc(r)+'</b>'+rooms[r].map(k=>{ const on=(S.calls[k]||{}).on;
+      const col=bedColor(S.beds[k]);
+      return '<span class="hd-bed'+(on?' calling':'')+'"><label class="hd-sw-c" style="background:'+col+'" title="Change color"><input type="color" value="'+col+'" data-hdcolor="'+k+'" aria-label="Color for '+esc(bedLabel(k))+'"></label>'+esc(S.beds[k].bed||"Bed")+(on?' · calling':'')+(on?'<button type="button" data-hdclear="'+k+'" aria-label="Clear call">✓</button>':'')+'<button type="button" data-hddel="'+k+'" aria-label="Remove '+esc(bedLabel(k))+'">×</button></span>'; }).join("")+'</div>').join("")
+      : '<p style="margin:0;color:var(--muted)">No beds yet.</p>';
+  }
+  const rows=[]; Object.keys(S.log||{}).forEach(k=>{ const o=S.log[k]||{}; Object.keys(o).forEach(i=>{ const x=o[i]; if(x&&x.start&&x.end) rows.push({k,start:x.start,end:x.end}); }); });
+  rows.sort((a,b)=>b.start-a.start);
+  const avg=rows.length?rows.reduce((s,x)=>s+(x.end-x.start),0)/rows.length:0;
+  const lsig=JSON.stringify(rows.slice(0,40));
+  if($("hd-logwrap")._sig!==lsig){ $("hd-logwrap")._sig=lsig;
+    $("hd-logwrap").innerHTML = rows.length ? '<div style="margin-bottom:6px"><b>'+rows.length+'</b> call'+(rows.length>1?'s':'')+' · average response <b>'+fmtDur(avg)+'</b></div><div style="max-height:200px;overflow:auto"><table class="hd-log"><thead><tr><th>Bed</th><th>Called</th><th>Answered</th><th>Response</th></tr></thead><tbody>'+
+      rows.slice(0,40).map(x=>'<tr><td>'+esc(bedLabel(x.k)||"Removed bed")+'</td><td>'+fmtClock(x.start)+'</td><td>'+fmtClock(x.end)+'</td><td>'+fmtDur(x.end-x.start)+'</td></tr>').join("")+'</tbody></table></div>'
+      : '<p style="margin:0;color:var(--muted)">No answered calls yet.</p>';
+  }
+}
+function parseBeds(text){
+  const out=[]; let last=null;
+  const letters=(a,z)=>{ a=a.toUpperCase().charCodeAt(0); z=(z||String.fromCharCode(a)).toUpperCase().charCodeAt(0); if(z<a)[a,z]=[z,a]; const r=[]; for(let c=a;c<=Math.min(z,a+11);c++) r.push(String.fromCharCode(c)); return r; };
+  text.split(/[,\n;]+/).map(t=>t.trim()).filter(Boolean).forEach(t=>{
+    let m=t.match(/^(?:rooms?\s*)?(\d{2,4})(?:\s*-\s*(\d{2,4}))?\s*(?:([A-Za-z])(?:\s*-\s*([A-Za-z]))?)?$/i);
+    if(m){
+      let r1=+m[1], r2=m[2]?+m[2]:r1; if(r2<r1)[r1,r2]=[r2,r1]; r2=Math.min(r2,r1+60);
+      const bs=m[3]?letters(m[3],m[4]):[""];
+      for(let r=r1;r<=r2;r++) bs.forEach(b=>out.push({room:String(r),bed:b}));
+      last=(r1===r2)?String(r1):null; return;
+    }
+    m=t.match(/^([A-Za-z])(?:\s*-\s*([A-Za-z]))?$/);
+    if(m&&last) letters(m[1],m[2]).forEach(b=>out.push({room:last,bed:b}));
+  });
+  return out;
+}
+$("btn-hd").addEventListener("click", ()=>{ $("hd-beds")._sig=""; $("hd-logwrap")._sig=""; $("dlg-hd").showModal(); renderHd(); });
+$("hd-on").addEventListener("change", e=>{
+  if(!S.user){ e.target.checked=hdOn(); return toast("Sign in as staff first."); }
+  const on=e.target.checked; B.setPath("hospital",{on, at:B.now()}).catch(failed);
+  if(!on) clearAllCalls();
+  toast(on?"Call lights are on.":"Call lights are off. Active calls cleared.");
+});
+$("hd-add-go").addEventListener("click", ()=>{
+  if(!S.user) return toast("Sign in as staff first.");
+  const list=parseBeds($("hd-add").value); if(!list.length){ $("hd-add").focus(); return toast("Type beds like 101-107 A-E"); }
+  const have=new Set(Object.values(S.beds||{}).map(b=>b.room+"|"+b.bed)); let n=0;
+  list.forEach(b=>{ if(have.has(b.room+"|"+b.bed)) return; have.add(b.room+"|"+b.bed); const k=newCode(); b.color=bedColor(b); S.beds=Object.assign({},S.beds,{[k]:b}); B.setPath("beds/"+k,b).catch(failed); n++; });
+  $("hd-add").value=""; $("hd-beds")._sig=""; renderHd(); toast(n?"Added "+n+" bed"+(n>1?"s":"")+".":"Those beds already exist.");
+});
+$("hd-add").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); $("hd-add-go").click(); } });
+function clearCall(k){ const c=(S.calls||{})[k]; if(!c||!c.on) return; const now=B.now();
+  B.setPath("calls/"+k,{on:false,at:c.at||now,end:now}).then(()=>B.setPath("callLog/"+k+"/"+now.toString(36)+"s",{start:c.at||now,end:now})).catch(failed); }
+function clearAllCalls(){ activeCalls().forEach(x=>clearCall(x.code)); }
+$("hd-beds").addEventListener("click", e=>{
+  if(!S.user) return toast("Sign in as staff first.");
+  const c=e.target.closest("[data-hdclear]"); if(c) return clearCall(c.dataset.hdclear);
+  const d=e.target.closest("[data-hddel]"); if(!d) return; const k=d.dataset.hddel;
+  if(!confirm("Remove "+bedLabel(k)+"? Its printed QR label will stop working.")) return;
+  B.setPath("calls/"+k,null).then(()=>B.setPath("beds/"+k,null)).catch(failed);
+});
+$("hd-beds").addEventListener("change", e=>{
+  const i=e.target.closest("[data-hdcolor]"); if(!i) return; if(!S.user) return toast("Sign in as staff first.");
+  const k=i.dataset.hdcolor, v=i.value.toUpperCase(); if(!/^#[0-9A-F]{6}$/.test(v)||!S.beds[k]) return;
+  S.beds=Object.assign({},S.beds,{[k]:Object.assign({},S.beds[k],{color:v})}); B.setPath("beds/"+k+"/color",v).catch(failed); renderHd();
+});
+$("hd-clear").addEventListener("click", ()=>{ if(!S.user) return toast("Sign in as staff first."); if(activeCalls().length && confirm("Clear all active calls?")) clearAllCalls(); });
+$("hd-logclear").addEventListener("click", ()=>{ if(!S.user) return toast("Sign in as staff first."); if(confirm("Delete the response-time log?")) B.setPath("callLog",null).catch(failed); });
+
 /* ---------- staff stethoscope: rooms waiting on a reply ---------- */
 function pendingPages(){
   const out=[];
@@ -1836,6 +2104,10 @@ B.start(data=>{
 }, st=>{ S.status=st; renderAll(); });
 B.on("inbox", onInbox);
 B.on("chat", onChat);
+B.on("beds", d=>{ S.beds=d||{}; S.bedsLoaded=true; renderAll(); });
+B.on("callLog", d=>{ S.log=d||{}; if($("dlg-hd").open) renderHd(); });
+B.on("calls", d=>{ S.calls=d||{}; onCalls(); renderAll(); });
+B.on("hospital", d=>{ S.hosp=d||{}; renderAll(); });
 route();
 setInterval(tick,100);
 })();
